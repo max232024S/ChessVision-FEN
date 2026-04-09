@@ -1,0 +1,1 @@
+This is a temporary repository to convert the JSON model predictions into FEN format to then be fed to the frontend
