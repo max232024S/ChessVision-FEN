@@ -220,3 +220,7 @@ CLASS_TO_FEN = {
     "black_pawn":   "p",
 }
 
+"""TENTATIVE PLAN:
+1. create grid using border calculations and division by 8
+2. iterate through grid and check if each"""
+
