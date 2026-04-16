@@ -1,208 +1,327 @@
+import numpy as np
+from transformation import solve_homography, order_board_corners
+
 predictions = {
-    {
-  "predictions": [
-    {
-      "x": 943.5,
-      "y": 1021,
-      "width": 199,
-      "height": 276,
-      "confidence": 0.95,
-      "class": "white_rook",
-      "class_id": 12,
-      "detection_id": "895292b2-b8c4-4361-b4ec-e2cdd9c8e4d3"
-    },
-    {
-      "x": 2767,
-      "y": 271,
-      "width": 164,
-      "height": 376,
-      "confidence": 0.941,
-      "class": "white_king",
-      "class_id": 8,
-      "detection_id": "bc6c46b8-88ef-4efe-998d-6e756cf73e6c"
-    },
-    {
-      "x": 1088,
-      "y": 336.5,
-      "width": 200,
-      "height": 383,
-      "confidence": 0.929,
-      "class": "black_king",
-      "class_id": 2,
-      "detection_id": "2228678b-cffd-47a0-8984-2fa20f985c0b"
-    },
-    {
-      "x": 2257,
-      "y": 210.5,
-      "width": 136,
-      "height": 307,
-      "confidence": 0.92,
-      "class": "black_queen",
-      "class_id": 5,
-      "detection_id": "c18db1b1-d4ae-4fa6-90ad-b4dbc62364f3"
-    },
-    {
-      "x": 2779.5,
-      "y": 1398.5,
-      "width": 151,
-      "height": 227,
-      "confidence": 0.913,
-      "class": "white_pawn",
-      "class_id": 10,
-      "detection_id": "6f643ab4-2152-4bb2-ac53-b639e0b7e4c1"
-    },
-    {
-      "x": 1101.5,
-      "y": 1469.5,
-      "width": 169,
-      "height": 219,
-      "confidence": 0.893,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "f702f6c3-11eb-44c8-bf9b-633bd066c18a"
-    },
-    {
-      "x": 2041.5,
-      "y": 670.5,
-      "width": 91,
-      "height": 203,
-      "confidence": 0.89,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "12a705c2-e672-4915-bea3-fae2846edfc0"
-    },
-    {
-      "x": 2289.5,
-      "y": 629.5,
-      "width": 111,
-      "height": 199,
-      "confidence": 0.888,
-      "class": "white_pawn",
-      "class_id": 10,
-      "detection_id": "c48e1b6f-9bb6-4528-8158-799e00dc4ca6"
-    },
-    {
-      "x": 2402.5,
-      "y": 1182,
-      "width": 131,
-      "height": 222,
-      "confidence": 0.885,
-      "class": "white_pawn",
-      "class_id": 10,
-      "detection_id": "033409ba-52ff-4688-a01f-3183b0dd7e1e"
-    },
-    {
-      "x": 1542.5,
-      "y": 665,
-      "width": 105,
-      "height": 202,
-      "confidence": 0.885,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "71a3922c-6e76-4bb6-898c-6ece90efe9fa"
-    },
-    {
-      "x": 1828.5,
-      "y": 518,
-      "width": 103,
-      "height": 190,
-      "confidence": 0.881,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "e3be5c50-f4b9-4914-a362-417e6d73b6b2"
-    },
-    {
-      "x": 1385,
-      "y": 292.5,
-      "width": 102,
-      "height": 177,
-      "confidence": 0.878,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "8add8711-119f-4dc9-8bcc-b70c338331be"
-    },
-    {
-      "x": 1229.5,
-      "y": 822,
-      "width": 181,
-      "height": 262,
-      "confidence": 0.875,
-      "class": "black_knight",
-      "class_id": 3,
-      "detection_id": "fd22539e-a880-4c11-85c0-36cbfa499ba4"
-    },
-    {
-      "x": 1514,
-      "y": 1209.5,
-      "width": 144,
-      "height": 219,
-      "confidence": 0.867,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "ed77dfbb-520a-4c1f-abeb-081f9cdd32d8"
-    },
-    {
-      "x": 2071.5,
-      "y": 806.5,
-      "width": 111,
-      "height": 209,
-      "confidence": 0.86,
-      "class": "white_pawn",
-      "class_id": 10,
-      "detection_id": "d82a6e4a-305f-4355-9fee-1ecb1e3b5a86"
-    },
-    {
-      "x": 2523.5,
-      "y": 382,
-      "width": 89,
-      "height": 176,
-      "confidence": 0.848,
-      "class": "white_pawn",
-      "class_id": 10,
-      "detection_id": "804914bd-6d02-41e7-bde4-a44e1a789071"
-    },
-    {
-      "x": 1360,
-      "y": 409.5,
-      "width": 108,
-      "height": 191,
-      "confidence": 0.834,
-      "class": "black_pawn",
-      "class_id": 4,
-      "detection_id": "06ede59e-70a9-44f2-b98f-2bde1ee24e7a"
-    },
-    {
-      "x": 2703,
-      "y": 1102,
-      "width": 168,
-      "height": 324,
-      "confidence": 0.811,
-      "class": "white_bishop",
-      "class_id": 7,
-      "detection_id": "1a9407a5-797c-475d-b3c0-e869563410d4"
-    },
-    {
-      "x": 1582,
-      "y": 408.5,
-      "width": 128,
-      "height": 211,
-      "confidence": 0.79,
-      "class": "black_rook",
-      "class_id": 6,
-      "detection_id": "c917bbde-c7ab-4eda-a57c-fec091369b53"
-    },
-    {
-      "x": 2564,
-      "y": 562,
-      "width": 154,
-      "height": 338,
-      "confidence": 0.711,
-      "class": "white_queen",
-      "class_id": 11,
-      "detection_id": "f9839010-bcad-4cb9-9556-043567c51868"
-    }
-  ]
-}
+    "boxes": [
+        {
+            "id": "1",
+            "label": "black_pawn",
+            "x": "2082.04",
+            "y": "1467.05",
+            "width": "159.67",
+            "height": "276.47",
+            "confidence": 0.9966989755630493
+        },
+        {
+            "id": "2",
+            "label": "white_rook",
+            "x": "4610.32",
+            "y": "3148.85",
+            "width": "364.67",
+            "height": "448.34",
+            "confidence": 0.9964847564697266
+        },
+        {
+            "id": "3",
+            "label": "black_pawn",
+            "x": "1786.39",
+            "y": "2766.75",
+            "width": "226.44",
+            "height": "319.52",
+            "confidence": 0.9964057207107544
+        },
+        {
+            "id": "4",
+            "label": "black_pawn",
+            "x": "2179.65",
+            "y": "1289.24",
+            "width": "148.52",
+            "height": "262.87",
+            "confidence": 0.9962749481201172
+        },
+        {
+            "id": "5",
+            "label": "black_rook",
+            "x": "1890.98",
+            "y": "1241.13",
+            "width": "201.51",
+            "height": "325.97",
+            "confidence": 0.9960951209068298
+        },
+        {
+            "id": "6",
+            "label": "white_pawn",
+            "x": "3667.62",
+            "y": "1224.40",
+            "width": "147.99",
+            "height": "272.46",
+            "confidence": 0.9959684610366821
+        },
+        {
+            "id": "7",
+            "label": "black_queen",
+            "x": "1492.13",
+            "y": "2077.44",
+            "width": "323.63",
+            "height": "501.59",
+            "confidence": 1
+        },
+        {
+            "id": "8",
+            "label": "white_pawn",
+            "x": "4060.88",
+            "y": "3107.02",
+            "width": "249.62",
+            "height": "354.73",
+            "confidence": 0.9956493973731995
+        },
+        {
+            "id": "9",
+            "label": "white_pawn",
+            "x": "3536.53",
+            "y": "2765.36",
+            "width": "224.69",
+            "height": "339.39",
+            "confidence": 0.9954127669334412
+        },
+        {
+            "id": "A",
+            "label": "white_rook",
+            "x": "3968.84",
+            "y": "1202.09",
+            "width": "199.94",
+            "height": "306.10",
+            "confidence": 0.9948898553848267
+        },
+        {
+            "id": "B",
+            "label": "black_pawn",
+            "x": "1638.57",
+            "y": "3093.07",
+            "width": "240.38",
+            "height": "321.27",
+            "confidence": 0.9948115348815918
+        },
+        {
+            "id": "C",
+            "label": "white_bishop",
+            "x": "4125.02",
+            "y": "1529.80",
+            "width": "218.94",
+            "height": "439.63",
+            "confidence": 0.9946944117546082
+        },
+        {
+            "id": "D",
+            "label": "black_rook",
+            "x": "1147.70",
+            "y": "3098.65",
+            "width": "366.06",
+            "height": "414.18",
+            "confidence": 0.9945598244667053
+        },
+        {
+            "id": "E",
+            "label": "black_pawn",
+            "x": "1856.12",
+            "y": "2415.33",
+            "width": "215.98",
+            "height": "312.38",
+            "confidence": 0.9944930076599121
+        },
+        {
+            "id": "F",
+            "label": "white_king",
+            "x": "4275.63",
+            "y": "1711.09",
+            "width": "303.83",
+            "height": "587.45",
+            "confidence": 0.9943431615829468
+        },
+        {
+            "id": "G",
+            "label": "white_queen",
+            "x": "4279.71",
+            "y": "2025.18",
+            "width": "314.12",
+            "height": "543.36",
+            "confidence": 1
+        },
+        {
+            "id": "H",
+            "label": "black_pawn",
+            "x": "2709.57",
+            "y": "2146.18",
+            "width": "183.03",
+            "height": "302.79",
+            "confidence": 0.9930061101913452
+        },
+        {
+            "id": "I",
+            "label": "black_king",
+            "x": "1599.19",
+            "y": "1817.28",
+            "width": "302.79",
+            "height": "544.56",
+            "confidence": 1
+        },
+        {
+            "id": "J",
+            "label": "black_knight",
+            "x": "1831.02",
+            "y": "1441.95",
+            "width": "199.94",
+            "height": "335.04",
+            "confidence": 0.9925528764724731
+        },
+        {
+            "id": "K",
+            "label": "white_bishop",
+            "x": "4010.67",
+            "y": "2738.86",
+            "width": "267.40",
+            "height": "432.65",
+            "confidence": 0.9922182559967041
+        },
+        {
+            "id": "L",
+            "label": "white_pawn",
+            "x": "3795.91",
+            "y": "1842.18",
+            "width": "189.31",
+            "height": "305.05",
+            "confidence": 0.9921756982803345
+        },
+        {
+            "id": "M",
+            "label": "black_pawn",
+            "x": "2016.49",
+            "y": "1889.59",
+            "width": "175.54",
+            "height": "294.42",
+            "confidence": 0.9918772578239441
+        },
+        {
+            "id": "N",
+            "label": "black_pawn",
+            "x": "2061.12",
+            "y": "1695.75",
+            "width": "179.20",
+            "height": "301.74",
+            "confidence": 0.9913976192474365
+        },
+        {
+            "id": "O",
+            "label": "black_bishop",
+            "x": "1708.30",
+            "y": "1624.63",
+            "width": "225.91",
+            "height": "398.84",
+            "confidence": 0.9911864995956421
+        },
+        {
+            "id": "P",
+            "label": "white_knight",
+            "x": "4448.55",
+            "y": "2681.68",
+            "width": "284.31",
+            "height": "462.29",
+            "confidence": 0.9897834062576294
+        },
+        {
+            "id": "Q",
+            "label": "white_pawn",
+            "x": "3968.84",
+            "y": "2390.23",
+            "width": "209.70",
+            "height": "297.73",
+            "confidence": 0.9891414642333984
+        },
+        {
+            "id": "R",
+            "label": "white_pawn",
+            "x": "3868.43",
+            "y": "2086.22",
+            "width": "190.70",
+            "height": "270.89",
+            "confidence": 0.9876846075057983
+        },
+        {
+            "id": "S",
+            "label": "white_knight",
+            "x": "4094.34",
+            "y": "1411.27",
+            "width": "201.51",
+            "height": "342.53",
+            "confidence": 0.987553596496582
+        },
+        {
+            "id": "T",
+            "label": "white_pawn",
+            "x": "3734.55",
+            "y": "1426.61",
+            "width": "156.10",
+            "height": "302.79",
+            "confidence": 0.9874811768531799
+        },
+        {
+            "id": "U",
+            "label": "black_knight",
+            "x": "1326.20",
+            "y": "2741.65",
+            "width": "335.73",
+            "height": "459.85",
+            "confidence": 0.9870808720588684
+        },
+        {
+            "id": "V",
+            "label": "black_bishop",
+            "x": "1426.61",
+            "y": "2420.91",
+            "width": "300.52",
+            "height": "414.18",
+            "confidence": 0.9841353297233582
+        },
+        {
+            "id": "X",
+            "label": "white_pawn",
+            "x": "3750.12",
+            "y": "1596.33",
+            "width": "177.17",
+            "height": "256.27",
+            "confidence": None
+        },
+        {
+            "id": "Y",
+            "type": "polygon",
+            "label": "board_edges",
+            "x": "2915.0000",
+            "y": "2342.5000",
+            "width": "3900.0000",
+            "height": "2195.0000",
+            "points": [
+                [
+                    965,
+                    3425
+                ],
+                [
+                    4865,
+                    3440
+                ],
+                [
+                    4155,
+                    1245
+                ],
+                [
+                    1770,
+                    1305
+                ]
+            ]
+        }
+    ],
+    "height": 4284,
+    "key": "IMG_5862.jpg",
+    "width": 5712
 }
 
 CLASS_TO_FEN = {
@@ -219,6 +338,111 @@ CLASS_TO_FEN = {
     "black_knight": "n",
     "black_pawn":   "p",
 }
+num_rows = 8
+num_cols = 8
+grid = [["-"] * num_cols for _ in range(num_rows)]
+
+
+# takes in data dictionary and returns np array of corners
+# format [bottom_left, bottom_right, top_right, top_left]
+def get_board_corners(data):
+    # order: [bottom_left, bottom_right, top_right, top_left]
+    for box in data["boxes"]:
+        if box.get("label") == "board_edges" and "points" in box:
+            corners = order_board_corners(box["points"])
+            # extend the top edge outward by ~1 square height
+            # the model's polygon clips the back rank, so piece centers overshoot
+            top_right, top_left = corners[2], corners[3]
+            bottom_right, bottom_left = corners[1], corners[0]
+            row_height_right = (bottom_right - top_right) / 8
+            row_height_left = (bottom_left - top_left) / 8
+            corners[2] = top_right - row_height_right * 0.5
+            corners[3] = top_left - row_height_left * 0.5
+            return corners
+    raise ValueError("No board_edges polygon found")
+
+
+
+def locate_square(H_inv, x, y): # finds chess board square using inverse homography
+    p = np.array([x, y, 1.0])
+    q = H_inv @ p
+    u, v = q[0] / q[2], q[1] / q[2]
+    # clamp pieces that overshoot the edge by up to half a square
+    if -0.5 <= u < 0: u = 0.0
+    if 8.0 <= u <= 8.5: u = 7.99
+    if -0.5 <= v < 0: v = 0.0
+    if 8.0 <= v <= 8.5: v = 7.99
+    col = int(u)
+    row = int(v)
+    if not (0 <= col < 8 and 0 <= row < 8):
+        return None
+    return row, col
+
+
+
+# loop through predictions to fill in grid pieces
+def fill_grid(grid):
+  board_corners = get_board_corners(predictions)
+  BOARD_PLANE = np.array([[0, 0], [8, 0], [8, 8], [0, 8]], dtype=np.float64)
+  H = solve_homography(BOARD_PLANE, board_corners)
+  H_inv = np.linalg.inv(H)
+
+  for piece in predictions['boxes']:
+      label = piece.get('label', '')
+      if label not in CLASS_TO_FEN:
+          continue
+      x, y = float(piece['x']), float(piece['y'])
+      loc = locate_square(H_inv, x, y)
+      if loc is None:
+          print(f"  SKIPPED {label} at ({x}, {y}) - outside board") #little debug
+          continue
+      board_row, board_col = loc
+      if grid[board_row][board_col] != "-":
+          print(f"  COLLISION {label} overwrites {grid[board_row][board_col]} at row={board_row} col={board_col}")
+      print(f"  {label} at ({x}, {y}) -> row={board_row} col={board_col}")
+      grid[board_row][board_col] = CLASS_TO_FEN[label]
+  return grid
+
+
+
+"""Takes grid format and converts into FEN notation string
+"""
+def toFEN(grid):
+   ranks = []
+   for row in grid:
+      rank = ""
+      empty = 0
+      for cell in row:
+        if cell == "-":
+          empty += 1
+          
+        else:
+           if empty:
+              rank += str(empty)
+              empty = 0
+           rank += cell
+      if empty:
+         rank += str(empty)
+      
+      ranks.append(rank)
+   ranks = "/".join(ranks)
+   return ranks
+  
+         
+         
+      
+         
+# temp execution
+chess_board = fill_grid(grid)
+# rotate 90° clockwise: black-left/white-right which is standard FEN orientation
+chess_board = [list(row) for row in zip(*chess_board[::-1])]
+print(toFEN(chess_board))
+
+
+
+
+
+
 
 """TENTATIVE PLAN:
 1. create grid using border calculations and division by 8
